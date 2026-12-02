@@ -49,9 +49,9 @@ sha256sum third-brain-0.3.7.zip
 2. Type an idea and click **Find connections**. With the sample notes, try `留白` or `Change one variable at a time`.
 3. Expand **Source evidence**, read the quotation and click **Open original**.
 
-Local mode matches words and existing attributes; it does not infer meaning. An empty vault or unrelated search can return nothing. Refresh again after editing notes.
+If the result list is empty, try a word from the note itself or one of its labels. Local mode uses those to find passages. After editing a note, click **Refresh notes** so the next search picks up the change.
 
-Open a Markdown note. **Use current note** fills the idea box with the selected text, or the current draft if nothing is selected; it does not start a search. Review the text, then click **Find connections**. For long notes, select a shorter passage first. The plugin does not monitor typing or insert text into your note.
+If you're already writing in a Markdown note, select a passage and click **Use current note**. Your selection appears in the idea box. With nothing selected, the plugin uses the current draft, so select a shorter passage in a long note. Read the text in the box, then click **Find connections** when you're ready. The plugin neither tracks your typing nor inserts anything into the note.
 
 While the idea box is focused, **Enter** adds a new line; **Ctrl + Enter** (**Command + Enter** on Mac) runs **Find connections**. The 0.3.7 download supports the shortcut but does not show a hint below the box.
 
@@ -146,9 +146,9 @@ Get-FileHash .\third-brain-0.3.7.zip -Algorithm SHA256
 2. 输入想法，点「寻找关联」。示例库可以试 `留白` 或 `Change one variable at a time`。
 3. 展开「来源证据」，阅读引用，点「查看原文」。
 
-本地模式按文字和已有属性匹配，不推断语义。空库、信息不足或无关搜索可以没有结果。原笔记改动后，请再点一次「更新笔记」。
+如果结果是空的，可以试试原笔记里用过的词或标签，本地模式会用它们找段落。改过原笔记后，再点一次「更新笔记」，再用改过的词搜索。
 
-打开一篇 Markdown 笔记，点「使用当前笔记」，会把选中的文字填入想法输入框；没有选区时使用当前草稿，不会立即搜索。检查内容后，再点「寻找关联」。长笔记可以先选一段。插件不会持续监控输入，也不会自动写入原笔记。
+如果已经在写 Markdown 笔记，可以选中手边的一段话，点「使用当前笔记」。这段话会出现在想法框里，由你决定什么时候点「寻找关联」。没有选中文字时，插件会取当前草稿，长笔记最好先选一段。插件不会跟踪输入，也不会往原笔记里写字。
 
 焦点在想法输入框内时，**Enter** 换行；**Ctrl + Enter**（Mac 上为 **Command + Enter**）寻找关联。0.3.7 下载包已经支持快捷键，但不在框下显示提示。
 

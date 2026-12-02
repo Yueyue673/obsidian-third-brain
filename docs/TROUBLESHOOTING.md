@@ -8,7 +8,7 @@ Check that `main.js`, `manifest.json`, `styles.css` and `LICENSE` are directly i
 
 ## No search results
 
-Run **Refresh notes** once. Check that the vault has readable notes and that your exclusions do not cover them. You can try the [sample notes](../fixtures/sample-vault) in a test vault.
+Run **Refresh notes** once. Check that the vault has readable notes and that your exclusions do not cover them. To check the setup with a known example, copy the [sample notes](../fixtures/sample-vault) into a test vault, refresh, then search for `留白`. The dialogue and music notes both use that label.
 
 Local excerpts match words and existing attributes, not arbitrary meaning. A wider association range cannot create useful material from unrelated notes. Empty or sparse notes may produce no fragments.
 
@@ -70,7 +70,7 @@ Include the plugin version, Obsidian version, processing mode, steps and a small
 
 ### 找不到结果
 
-先点一次「更新笔记」，确认库里有可读笔记，且没有被排除。可以用[示例笔记](../fixtures/sample-vault)在测试库里试。
+先点一次「更新笔记」，确认库里有可读笔记，且没有被排除。想确认插件能搜到东西，可以把[示例笔记](../fixtures/sample-vault)复制进测试库，更新后搜 `留白`。对话和音乐两篇笔记都有这个标签。
 
 本地摘录按文字和已有属性匹配，不推断语义；提高发散度也不会凭空产生相关资料。空白或信息太少的笔记可以没有片段。
 
