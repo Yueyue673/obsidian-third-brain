@@ -15,11 +15,11 @@ Third Brain is a plugin for the **Obsidian desktop note-taking app**. It helps y
 
 ## Find that passage, then keep writing
 
-You're writing a dialogue scene and want to revisit your notes about leaving things unsaid. In the [sample notes](fixtures/sample-vault), search for **`留白`** — a Chinese term for leaving space for the reader or listener.
+In one of the [sample notes](fixtures/sample-vault), a character sees a suitcase on the table but asks only whether the other person will be home for dinner. To find the passage again, try the Chinese term `留白` (leaving something unsaid).
 
 1. Click **Refresh notes**, then search for `留白`.
-2. Read the passages returned from the dialogue and music notes, along with their matching reasons.
-3. Expand **Source evidence** and click **Open original** to return to the note. The dialogue example includes the warning: leaving out every clue can make the scene incomprehensible.
+2. Read a result from the dialogue or music notes. Each card explains why the passage matched.
+3. Expand **Source evidence** and click **Open original** to return to the note. The next paragraph in the dialogue note explains why the suitcase matters: without a clue, the audience has nothing to infer.
 
 <img src="docs/images/showcase-search-en.png" alt="Actual 0.3.7 browser test page: searching the sample notes for 留白, then opening the dialogue note and reading its original text." width="960">
 
