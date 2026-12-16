@@ -110,6 +110,14 @@ export function mountPanel(container: HTMLElement, port: PanelPort, locale: 'aut
     cancel.disabled = cancelling;
     let line = cancelling ? (state.progress?.phase === 'committing' ? t.cancellingCommit : t.cancelling) : readingCurrent ? t.contextReading : t[state.phase];
     if (!readingCurrent && state.progress) line += ` · ${t.lastStep}: ${t[state.progress.phase]}${state.progress.total ? ` ${state.progress.completed} / ${state.progress.total}` : ''}${state.progress.relativePath ? ` · ${state.progress.relativePath}` : ''}`;
+    const changes = state.fragmentChanges;
+    if (state.phase === 'idle' && !readingCurrent && changes) {
+      const summary = changes.added || changes.changed || changes.removed
+        ? t.fragmentDelta.replace('{added}',String(changes.added)).replace('{changed}',String(changes.changed))
+          .replace('{removed}',String(changes.removed)).replace('{unchanged}',String(changes.unchanged))
+        : t.noFragmentDelta;
+      line += ` · ${summary}`;
+    }
     status.textContent = `${line} · ${mode}${state.scheduledRefreshPaused ? ` · ${t.schedulePaused}` : ''}`;
     label.textContent = selection ? `${t.selectedFacet}: ${t[selection.channel]} · ${selection.channel === 'kind' ? kindLabel(selection.value) : selection.value}` : t.idea;
     stats.textContent = `${state.sourceCount} ${t.sources} · ${state.fragmentCount} ${t.fragments}${state.updatedAt ? ` · ${t.updated} ${new Date(state.updatedAt).toLocaleString()}` : ''}`;

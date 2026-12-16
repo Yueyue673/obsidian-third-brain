@@ -4,7 +4,7 @@ import { CoreError, CORE_REVISION, FACET_KEYS, checkAbort, digest, exactKeys, fa
 import { extendVocabulary, hasCredentials, safeFacet, safeVocabulary } from './privacy';
 import { checkedSource, hasReadableQuote, sourceFacets, textBlocks } from './sources';
 import { analyzeSource } from './extraction';
-import { validFragmentId, mergeFragments, validateLocalContext } from './fragments';
+import { validFragmentId, mergeFragments, sameFragmentRevision, validateLocalContext } from './fragments';
 import { bindSourceDiagnostic, markGlobalSourceFailure } from './source-diagnostics';
 
 const STATUSES: SourceStatus[] = ['indexed','empty','insufficient-context','sensitive','local-only'];
@@ -182,7 +182,13 @@ export async function buildIndex(inputs: SourceSnapshot[], options: RunOptions):
         const record = records[evidence.relativePath];
         if (!record.fragmentIds.includes(fragment.id)) record.fragmentIds.push(fragment.id);
       }
-      fragment.privacy = privacy; fragments[fragment.id] = fragment;
+      fragment.privacy = privacy;
+      // A changed donor can require rebuilding a whole source. Keep only the
+      // previous date for an identical result, never an old donor or label.
+      const prior = options.previous?.fragments[fragment.id];
+      // A generation change is a deliberate re-edit: keep its migration history.
+      if (sameGeneration && prior && prior.updatedAt !== fragment.updatedAt && sameFragmentRevision(prior,fragment)) fragment.updatedAt = prior.updatedAt;
+      fragments[fragment.id] = fragment;
     }
     for (const record of Object.values(records)) record.fragmentIds.sort();
     checkAbort(options.signal);

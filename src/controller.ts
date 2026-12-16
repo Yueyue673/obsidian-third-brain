@@ -1,6 +1,7 @@
 import { buildIndex, interpretQuery, searchFragments, vocabularyOf } from './core/index';
 import { emptyIndex, QUERY_KINDS } from './core/types';
 import type { Breadth, Evidence, Facets, QuerySelection, Fragment, IndexState, IndirectMechanism, ModelPort, Privacy, RelationEndpoint, RelationReason, RunProgress, SearchResult, SourceSnapshot, StorePort } from './core/types';
+import { sameFragmentRevision } from './core/fragments';
 import { safeFacet } from './core/privacy';
 import { abortError, cancellable, checkAbort, facetKey, isPrivacy, relativePath, restrictive } from './core/util';
 import { SourceEvidenceUnavailableError, sourceDiagnostic, type SourceDiagnostic } from './core/source-diagnostics';
@@ -8,7 +9,21 @@ import { generatedFileDiagnostic } from './core/generated-diagnostics';
 import { storeDiagnostic } from './core/store-diagnostics';
 import { currentEvidence, type SourcePort } from './sources';
 import { generationSignature, type Settings } from './settings';
+type FragmentChanges = Readonly<{ added: number; changed: number; removed: number; unchanged: number }>;
+function compareFragments(before: IndexState, after: IndexState): FragmentChanges {
+  let added = 0, changed = 0, unchanged = 0;
+  for (const fragment of Object.values(after.fragments)) {
+    const prior = before.fragments[fragment.id];
+    if (!prior) added++;
+    else if (sameFragmentRevision(prior,fragment)) unchanged++;
+    else changed++;
+  }
+  const removed = Object.keys(before.fragments).length - changed - unchanged;
+  return Object.freeze({ added,changed,removed,unchanged });
+}
+
 export interface Status {
+  fragmentChanges?: FragmentChanges;
   phase: 'loading' | 'idle' | 'indexing' | 'searching' | 'error' | 'cancelled';
   sourceCount: number; fragmentCount: number; updatedAt: string; mode: Settings['mode'];
   progress?: RunProgress; errorCode?: 'operation-failed' | 'index-unavailable'; warningCode?: 'schedule-not-saved';
@@ -42,8 +57,8 @@ export class ThirdBrainController {
   }
   status(): Status { return { ...this.state, ...(this.state.progress ? { progress:{ ...this.state.progress } } : {}), ...(this.state.sourceDiagnostic ? { sourceDiagnostic:{ ...this.state.sourceDiagnostic } } : {}), ...(this.task?.signal.aborted && ['indexing','searching'].includes(this.state.phase) ? { cancelRequested:true } : {}), mode: this.task ? this.taskMode : this.settings().mode }; }
   subscribe(listener: () => void): () => void { this.listeners.add(listener); return () => this.listeners.delete(listener); }
-  private update(phase: Status['phase'], progress?: RunProgress, errorCode?: Status['errorCode'], warningCode?: Status['warningCode'], diagnostic?: SourceDiagnostic, commitOutcome?: Status['commitOutcome'], generated?: Status['generatedFileDiagnostic'], store?: Status['storeDiagnostic']): void {
-    this.state = { phase, sourceCount: Object.keys(this.indexState.sources).length, fragmentCount: Object.keys(this.indexState.fragments).length, updatedAt: this.indexState.updatedAt, mode: this.task ? this.taskMode : this.settings().mode, progress, errorCode, warningCode, hasCompleteIndex:this.hasCompleteIndex, sourceDiagnostic:diagnostic, commitOutcome, generatedFileDiagnostic:generated, storeDiagnostic:store };
+  private update(phase: Status['phase'], progress?: RunProgress, errorCode?: Status['errorCode'], refresh?: Pick<Status,'warningCode' | 'fragmentChanges'>, diagnostic?: SourceDiagnostic, commitOutcome?: Status['commitOutcome'], generated?: Status['generatedFileDiagnostic'], store?: Status['storeDiagnostic']): void {
+    this.state = { phase, sourceCount: Object.keys(this.indexState.sources).length, fragmentCount: Object.keys(this.indexState.fragments).length, updatedAt: this.indexState.updatedAt, mode: this.task ? this.taskMode : this.settings().mode, progress, errorCode, ...refresh, hasCompleteIndex:this.hasCompleteIndex, sourceDiagnostic:diagnostic, commitOutcome, generatedFileDiagnostic:generated, storeDiagnostic:store };
     this.listeners.forEach(listener => listener());
   }
   async initialize(): Promise<void> {
@@ -96,6 +111,7 @@ export class ThirdBrainController {
         // boundary; local excerpts never leave the process.
         recheck: options.mode === 'local-excerpts' ? undefined : snapshot => cancellable(() => this.sources.read(snapshot.path,{ signal:task.signal }),task.signal) });
       checkAbort(task.signal);
+      const changes = compareFragments(this.indexState,next);
       progress({ completed:sources.length,total:sources.length,phase:'committing' }); checkAbort(task.signal);
       commitStarted = true;
       await this.store.commit(next, () => this.sources.verify(sources,{ signal:task.signal }), task.signal);
@@ -103,7 +119,7 @@ export class ThirdBrainController {
       this.indexState = next; this.hasCompleteIndex = true;
       let warning: Status['warningCode'];
       try { await this.saved(new Date().toISOString()); } catch { warning = 'schedule-not-saved'; }
-      this.update('idle', undefined, undefined, warning);
+      this.update('idle', undefined, undefined, { warningCode:warning, fragmentChanges:changes });
     } catch (error) {
       if (commitStarted) this.refreshRecoveryRequired = true;
       const cancelled = task.signal.aborted || (error instanceof Error && error.name === 'AbortError');

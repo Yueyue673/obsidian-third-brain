@@ -12,7 +12,7 @@ The cover is an original workflow illustration, not a proposed interface. Its no
 
 ## Reproduce the examples
 
-Install the [0.3.7 demo](https://github.com/Yueyue673/obsidian-third-brain/releases/tag/0.3.7) in a disposable vault, copy the sample notes into it, keep **Local excerpts** selected and click **Refresh notes**.
+Install the [0.4.0 demo](https://github.com/Yueyue673/obsidian-third-brain/releases/tag/0.4.0) in a disposable vault, copy the sample notes into it, keep **Local excerpts** selected and click **Refresh notes**.
 
 ### Search for a passage
 

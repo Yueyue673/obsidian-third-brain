@@ -123,6 +123,34 @@ for (const entry of ['panel', 'command', 'scheduled'] as const) it.each(['en', '
   } finally { await h.cleanup(); }
 });
 
+it.each(['en','zh'] as const)('reports committed fragment changes, not attempted work or elapsed time (%s)', async locale => {
+  const h = await fixture(locale);
+  try {
+    const statusLine = () => h.get('tb-status').textContent;
+    const receipt = () => h.controller.status().fragmentChanges;
+    await h.runRefresh('scheduled');
+    expect(receipt()).toEqual({ added:0, changed:0, removed:0, unchanged:1 });
+    expect(statusLine()).toContain(locale === 'en' ? 'No fragment changes' : '片段无变化');
+    expect(await h.stateBytes()).toEqual(h.initialBytes);
+    await h.change('---\ntopics: [PaperGrain]\n---\n# PriorCard\nRecallNeedle records a synthetic observation with exact evidence.');
+    await h.runRefresh('command');
+    expect(receipt()).toEqual({ added:0, changed:1, removed:0, unchanged:0 });
+    expect(statusLine()).toContain(locale === 'en' ? '1 updated' : '更新 1');
+    expect(statusLine()).not.toMatch(/original\.md|PaperGrain|RecallNeedle/i);
+    h.start(); await h.settleQuery();
+    expect(receipt()).toBeUndefined();
+    await h.change('A replacement passage about sketching.');
+    await h.runRefresh('panel');
+    expect(receipt()).toEqual({ added:1, changed:0, removed:1, unchanged:0 });
+    expect(statusLine()).toContain(locale === 'en' ? '1 removed from index' : '移出索引 1');
+    vi.spyOn(h.store, 'commit').mockRejectedValueOnce(new Error('SYNTHETIC_COMMIT_FAILURE'));
+    await expect(h.runRefresh('command')).rejects.toThrow();
+    expect(receipt()).toBeUndefined();
+    expect(statusLine()).not.toContain(locale === 'en' ? 'removed from index' : '移出索引');
+    await h.assertOriginal();
+  } finally { await h.cleanup(); }
+});
+
 it('successful refresh to an empty index removes stale cards and counts, without timestamp comparison', async () => {
   const h = await fixture();
   try {
@@ -178,8 +206,10 @@ it('cancelled refresh preserves usable old cards, bytes and source checks until 
   let pending: Promise<void> | undefined;
   try {
     pending = h.controller.refresh(); await entered.promise;
+    expect(h.controller.status().fragmentChanges).toBeUndefined();
     expect(h.controller.status().phase).toBe('indexing'); expect(h.cards()).toEqual(['PriorCard']);
     h.controller.cancel(); await expect(pending).rejects.toMatchObject({ name: 'AbortError' }); gate.release(); await held?.catch(() => {});
+    expect(h.controller.status().fragmentChanges).toBeUndefined();
     expect(h.controller.status().phase).toBe('cancelled'); expect(h.cards()).toEqual(['PriorCard']);
     expect(h.get('tb-result-summary').textContent).toBe(`1 ${h.t.results}`); expect(await h.stateBytes()).toEqual(h.initialBytes);
     h.get('tb-source').fire('click'); await h.opens.at(-1)!; expect(h.hostOpen).toHaveBeenCalledOnce();

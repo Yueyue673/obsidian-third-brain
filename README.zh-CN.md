@@ -4,9 +4,9 @@
 
 第三大脑是 **Obsidian 笔记软件的桌面插件**，帮你从笔记里找回相关段落。点「更新笔记」，输入一个词或想法，就能查看匹配片段、匹配理由，再打开原笔记。默认在你的电脑上处理，不需要账户或 API 密钥。使用前需要安装 **Obsidian 1.11.5 或更新的桌面版本**。
 
-**[下载 0.3.7 Demo](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/third-brain-0.3.7.zip)** · [安装方法](#安装) · [示例笔记](fixtures/sample-vault)
+**[下载 0.4.0 Demo](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/third-brain-0.4.0.zip)** · [安装方法](#安装) · [示例笔记](fixtures/sample-vault)
 
-> 当前是桌面端 Demo，建议先在测试库中试用。下载包为 0.3.7；`main` 分支包含尚未发布的改进。可选的 AI 功能仍在实验阶段。
+> **0.4.0 桌面预览版**。本地摘录会带上更多适用条件。更新完成后，面板会告诉你哪些片段有变化。建议先用测试库；AI 功能仍在实验阶段。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme-cover-zh-dark.svg">
@@ -23,7 +23,7 @@
 
 <img src="docs/images/showcase-search-zh.png" alt="0.3.7 真实浏览器测试页：搜索示例笔记中的留白，再打开对话笔记核对原文。" width="960">
 
-*演示示例，使用本地模式。截图来自已发布版本的真实界面渲染器和浏览器测试页，不是原生 Obsidian 截图。[查看大图](docs/images/showcase-search-zh.png)。*
+*演示示例，使用本地模式。截图来自 0.3.7 的界面渲染器和浏览器测试页，不是原生 Obsidian 截图。[查看大图](docs/images/showcase-search-zh.png)。*
 
 本地搜索按文字和笔记已有标签匹配，不保证理解换一种说法的输入。没有相关内容时，可以不返回结果。
 
@@ -41,7 +41,7 @@
 
 ## 原笔记照常写，片段另外保存
 
-- **修改笔记后：**再点「更新笔记」。没改动的笔记复用已有结果；来源改变后的旧结果，需要重新核对才能打开。
+- **修改笔记后：**再点「更新笔记」。面板会列出新增、更新、移出索引和未变的片段数。即使摘录一字没改，出处变了也算更新。「移出索引」不会删除原笔记。
 - **写到一半想找参考：**选中文字，点「使用当前笔记」，内容会填入想法框。你检查后再搜索，插件不会把文字插入原笔记。
 - **保存整理结果时：**默认另存为 `Third Brain/Fragments` 下的 Markdown 文件，不重写原笔记，也不覆盖人工改过的生成文件。
 
@@ -51,7 +51,7 @@
 
 目前**尚未上架 Obsidian 社区插件目录**。安装发布包不需要 Node.js 或 API 密钥。
 
-1. 下载 [third-brain-0.3.7.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/third-brain-0.3.7.zip)。选插件 ZIP，不要选 **Source code** 源码包。[下载校验方法](docs/GETTING-STARTED.md#中文上手)。
+1. 下载 [third-brain-0.4.0.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/third-brain-0.4.0.zip)。选插件 ZIP，不要选 **Source code** 源码包。[下载校验方法](docs/GETTING-STARTED.md#中文上手)。
 2. 解压，把以下四个文件直接放进测试笔记库的这个位置，不要多套一层文件夹：
 
    ```text
@@ -75,7 +75,7 @@
 - **结果不保证齐全或正确：**搜索只显示有限条结果。AI 可能漏掉联系、误解内容；引用真实，只能证明出处，不能证明解释正确。本版的完整原生 Obsidian 点击流程、真实服务商兼容性和更大范围的 AI 效果仍待验证。
 - **生成文件没有加密：**摘录和历史可能进入同步或备份。移除原笔记，不等于清除所有旧摘录。
 
-最新源码已改进语境保留和原文定位，但**这些改动不在 0.3.7 下载包里**。不同版本的范围见[更新记录](CHANGELOG.md)、[兼容性](docs/COMPATIBILITY.md)和[测试记录](docs/VERIFICATION.md)。
+[0.4.0 变化与示例](docs/SOURCE-BUILDS.md#中文) · [更新记录](CHANGELOG.md) · [兼容性](docs/COMPATIBILITY.md) · [测试记录](docs/VERIFICATION.md)
 
 ## 反馈、贡献与开发
 

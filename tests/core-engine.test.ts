@@ -9,6 +9,25 @@ const options = (previous: IndexState | null = null): RunOptions => ({ mode:'loc
 function extraction(text: string, changes: Record<string,unknown> = {}) { return { version:1,decision:'extract',fragments:[{ title:'Selected exact excerpt',summary:text,kind:'excerpt',topics:[],concepts:[],mechanisms:[],atmosphere:[],quotes:[text],conditions:[],caveats:[],...changes }] }; }
 function freeze<T>(value: T): T { if (value && typeof value === 'object') { Object.freeze(value); for (const child of Object.values(value)) freeze(child); } return value; }
 
+it('rebuilds a shared excerpt after donor loss without redating the independent excerpt in that note', async () => {
+  const shared = 'A shared observation about the pressure of a brush.';
+  const independent = 'A distinct observation about the grain of the paper.';
+  const a = source('sketch.md', shared + '\n\n' + independent);
+  const b = source('copy.md', shared);
+  const before = await buildIndex([a,b],options());
+  const pair = Object.values(before.fragments).find(f => f.summary === shared)!;
+  const solo = Object.values(before.fragments).find(f => f.summary === independent)!;
+  expect(pair.evidence).toHaveLength(2);
+  const next = await buildIndex([a],{ ...options(freeze(before)),now:LATER });
+  expect(next.fragments[pair.id].evidence.map(item => item.relativePath)).toEqual([a.path]);
+  expect(next.fragments[pair.id].updatedAt).toBe(LATER);
+  expect(next.fragments[solo.id]).toEqual(solo);
+  const migrated = await buildIndex([a,b],{ ...options(before),signature:'changed-editor-policy',now:LATER });
+  expect(migrated.fragments[solo.id].updatedAt).toBe(LATER);
+  expect(next.updatedAt).toBe(LATER);
+  expect(await buildIndex([a],{ ...options(next),now:'2026-01-04T03:04:05.000Z' })).toEqual(next);
+});
+
 async function fixtureFragments(): Promise<Fragment[]> {
   const notes = [
     source('synthetic/start.md','---\ntopics: [任务启动]\nmechanisms: [减少摩擦]\n---\n把第一步缩小，降低开始任务的摩擦。'),

@@ -12,9 +12,9 @@ Run **Refresh notes** once. Check that the vault has readable notes and that you
 
 Local excerpts match words and existing attributes, not arbitrary meaning. A wider association range cannot create useful material from unrelated notes. Empty or sparse notes may produce no fragments.
 
-Source builds distinguish a search blocked by a known missing or changed generated file from an empty result. This also applies to attribute and type searches. Follow the protected-file guidance below; repeated searching or refreshing cannot repair the layer. Your idea remains in the panel, and retained cards are labelled as previous results. This guidance is not yet in the 0.3.7 download.
+Third Brain distinguishes a search blocked by a known missing or changed generated file from an empty result. This also applies to attribute and type searches. Follow the protected-file guidance below; repeated searching or refreshing cannot repair the layer. Your idea remains in the panel, and retained cards are labelled as previous results.
 
-If a search is waiting for local generated-layer checks, source builds let **Cancel** end the search wait and restore the panel controls. The underlying file check and its safety lock may still be active, so an immediate retry can remain unavailable until it finishes. Late results or errors cannot replace the cancelled search or a newer one. This does not interrupt operating-system I/O and is not yet in the 0.3.7 download.
+If a search is waiting for local generated-layer checks, you can use **Cancel** end the search wait and restore the panel controls. The underlying file check and its safety lock may still be active, so an immediate retry can remain unavailable until it finishes. Late results or errors cannot replace the cancelled search or a newer one. This does not interrupt operating-system I/O.
 
 ## A model request fails
 
@@ -26,9 +26,9 @@ Timeouts, redirects, oversized responses and invalid output stop the request. Th
 
 For a source failure, the panel shows the affected note, stage and last progress. Fix the reported format or access problem, or explicitly exclude the note, then refresh again. The plugin does not rewrite the original to fix it.
 
-In source builds, local excerpts keep named footnote definitions with the passage that refers to them. Use exact matching labels and top-level `[^label]:` definitions in the same note or Canvas text node; indent continuation lines by at least two spaces or a tab. Undefined, empty or duplicate referenced labels, hidden content and fenced code in a definition stop the whole refresh. Quoted/nested definitions, cross-node resolution and reference-style links are not supported by this change. Review the reported note in a copy, preserve its restrictions and retry explicitly; nothing is silently truncated. AI modes keep their existing policy. This is not yet in the 0.3.7 download.
+Local excerpts keep named footnote definitions with the passage that refers to them. Use exact matching labels and top-level `[^label]:` definitions in the same note or Canvas text node; indent continuation lines by at least two spaces or a tab. Undefined, empty or duplicate referenced labels, hidden content and fenced code in a definition stop the whole refresh. Quoted/nested definitions, cross-node resolution and reference-style links are not supported by this change. Review the reported note in a copy, preserve its restrictions and retry explicitly; nothing is silently truncated. AI modes keep their existing policy.
 
-Source builds also explain known missing or changed generated files at refresh or startup, without first opening a fragment. The refresh command uses the same guidance; scheduled failures stay in the panel without repeated popups. Follow the protected-file guidance below instead of repeatedly refreshing. Unknown I/O or corrupt metadata is not classified as a missing-file problem. This improvement is not yet in the 0.3.7 download.
+Third Brain also explains known missing or changed generated files at refresh or startup, without first opening a fragment. The refresh command uses the same guidance; scheduled failures stay in the panel without repeated popups. Follow the protected-file guidance below instead of repeatedly refreshing. Unknown I/O or corrupt metadata is not classified as a missing-file problem.
 
 A failure before saving retains any previous complete index, but changed or unreadable source references are still unavailable. On a first failed update, there is no complete index yet. If saving itself fails, or a generated file was edited by hand, keep the folder intact; do not assume that the disk index is safe to reuse.
 
@@ -74,9 +74,9 @@ Include the plugin version, Obsidian version, processing mode, steps and a small
 
 本地摘录按文字和已有属性匹配，不推断语义；提高发散度也不会凭空产生相关资料。空白或信息太少的笔记可以没有片段。
 
-从源码构建的版本会区分“没有结果”和“生成文件缺失或改动导致搜索被阻止”，点击属性或类型搜索时也会提示。请按下方受保护文件的指引处理，反复搜索或更新不能修复提炼层。想法仍保留在面板里，保留的旧卡片会标为上次搜索结果；这项指引尚未包含在 0.3.7 下载包中。
+插件会区分“没有结果”和“生成文件缺失或改动导致搜索被阻止”，点击属性或类型搜索时也会提示。请按下方受保护文件的指引处理，反复搜索或更新不能修复提炼层。想法仍保留在面板里，保留的旧卡片会标为上次搜索结果。
 
-搜索等待本地提炼层核验时，从源码构建的版本可通过「取消」结束搜索等待、恢复面板按钮。底层文件核验及其安全锁可能仍在运行，立即重试仍可能暂时不可用；待核验结束后再试。迟到的结果或错误不会覆盖取消状态或新搜索。这不代表能硬中断系统 I/O，也尚未包含在 0.3.7 下载包中。
+搜索等待本地提炼层核验时，插件可通过「取消」结束搜索等待、恢复面板按钮。底层文件核验及其安全锁可能仍在运行，立即重试仍可能暂时不可用；待核验结束后再试。迟到的结果或错误不会覆盖取消状态或新搜索。这不代表能硬中断系统 I/O。
 
 ### 模型请求失败
 
@@ -88,9 +88,9 @@ Include the plugin version, Obsidian version, processing mode, steps and a small
 
 若是来源故障，查看面板提示的笔记、阶段和最后进度，处理文件格式或访问问题，也可以明确排除该来源后重试。插件不会替你修改原笔记。
 
-源码构建的本地摘录会保留所引用的命名脚注。标签须完全相同，`[^标签]:` 定义须位于同一笔记或 Canvas 文本节点的顶层；续行至少缩进两个空格或一个制表符。引用缺失、空白或重复定义，以及定义中包含隐藏内容或围栏代码，会使整次更新停止。引用块/嵌套定义、跨节点解析和引用式链接不在这项支持范围内。请先在副本中检查对应笔记，保留条件后明确重试，不会自动截断。AI 模式政策不变；0.3.7 下载包尚不包含此改动。
+本地摘录会保留所引用的命名脚注。标签须完全相同，`[^标签]:` 定义须位于同一笔记或 Canvas 文本节点的顶层；续行至少缩进两个空格或一个制表符。引用缺失、空白或重复定义，以及定义中包含隐藏内容或围栏代码，会使整次更新停止。引用块/嵌套定义、跨节点解析和引用式链接不在这项支持范围内。请先在副本中检查对应笔记，保留条件后明确重试，不会自动截断。AI 模式政策不变。
 
-从源码构建的版本还会在更新或启动时直接说明已确认的生成文件缺失、改动，不必先打开片段。更新命令显示相同指引，定时更新失败只留在面板、不重复弹窗。请按下方受保护文件的指引处理，不要反复更新。未知读取异常或元数据损坏不会被当作文件缺失；这项改进尚未包含在 0.3.7 下载包中。
+插件还会在更新或启动时直接说明已确认的生成文件缺失、改动，不必先打开片段。更新命令显示相同指引，定时更新失败只留在面板、不重复弹窗。请按下方受保护文件的指引处理，不要反复更新。未知读取异常或元数据损坏不会被当作文件缺失。
 
 保存前失败会保留已有完整索引，但过时或不可读的来源仍不能使用。第一次更新失败时，还没有可用索引。保存过程中出错或遇到人工修改的生成文件时，请保留目录，不要直接当作旧索引仍可用。
 

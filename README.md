@@ -4,9 +4,9 @@
 
 Third Brain is a plugin for the **Obsidian desktop note-taking app**. It helps you find passages in your notes. Click **Refresh notes**, type words from an idea, then read matching excerpts and open their original notes. The default mode runs on your computer without an account or API key. You need **desktop Obsidian 1.11.5 or newer**.
 
-**[Download the 0.3.7 demo](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/third-brain-0.3.7.zip)** · [Install](#install) · [Try the sample notes](fixtures/sample-vault)
+**[Download the 0.4.0 demo](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/third-brain-0.4.0.zip)** · [Install](#install) · [Try the sample notes](fixtures/sample-vault)
 
-> Desktop demo. Start in a test vault. The download is version 0.3.7; `main` includes newer, unreleased changes. Optional AI features are experimental.
+> Desktop preview for test vaults. In **0.4.0**, local excerpts keep more of the conditions around a match. After a refresh, the panel shows what changed. AI features are experimental.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme-cover-dark.svg">
@@ -23,7 +23,7 @@ You're writing a dialogue scene and want to revisit your notes about leaving thi
 
 <img src="docs/images/showcase-search-en.png" alt="Actual 0.3.7 browser test page: searching the sample notes for 留白, then opening the dialogue note and reading its original text." width="960">
 
-*Authored demo notes, local mode. Screenshots use the released plugin's renderer in a browser test page, not native Obsidian. The Chinese note text is shown as written; the plugin has not translated it. [Open full-size image](docs/images/showcase-search-en.png).*
+*Authored demo notes, local mode. Screenshots use the 0.3.7 renderer in a browser test page, not native Obsidian. The Chinese note text is shown as written; the plugin has not translated it. [Open full-size image](docs/images/showcase-search-en.png).*
 
 Local search matches words and existing note labels. It does not understand every paraphrase, so an unrelated search can return nothing.
 
@@ -41,7 +41,7 @@ Set breadth to **Medium** and click that mechanism label on a result card. The p
 
 ## Keep your notes, update the excerpts
 
-- **After editing a note:** click **Refresh notes** again. Unchanged notes reuse their saved results. Old results whose sources changed must be checked again before they can be opened.
+- **After editing a note:** click **Refresh notes**. The panel counts new, updated, removed and unchanged fragments. A changed source can update the evidence even when the wording stays the same. “Removed” means out of the index; the plugin does not delete the original.
 - **While writing:** select a passage and click **Use current note**. It fills the idea box; you review it and start the search yourself. Nothing is inserted into your note.
 - **When saving results:** the plugin writes separate Markdown files under `Third Brain/Fragments` by default. It does not rewrite your original notes or overwrite manually edited generated files.
 
@@ -51,7 +51,7 @@ Manual refresh is the default. Daily or weekly refresh runs only while Obsidian 
 
 This demo is **not in Obsidian's Community plugins directory** yet. Installation does not need Node.js or an API key.
 
-1. Download [third-brain-0.3.7.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/third-brain-0.3.7.zip). Choose the plugin ZIP, not **Source code**. [Check the download](docs/GETTING-STARTED.md#check-the-download).
+1. Download [third-brain-0.4.0.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/third-brain-0.4.0.zip). Choose the plugin ZIP, not **Source code**. [Check the download](docs/GETTING-STARTED.md#check-the-download).
 2. Extract it. Put these four files directly inside your test vault:
 
    ```text
@@ -75,7 +75,7 @@ For the examples above, copy the [sample notes](fixtures/sample-vault) into your
 - **Results have limits:** searches show a limited set of matches. AI can miss connections or misinterpret text. A correct quotation proves the source, not the explanation. This release's complete native Obsidian click flow, real provider compatibility and broader AI quality still need testing.
 - **Generated files are not encrypted:** excerpts and history may enter sync or backups. Removing a source does not erase every old excerpt.
 
-Recent source builds improve context preservation and source navigation, but those changes are **not in the 0.3.7 download**. See the [changelog](CHANGELOG.md), [compatibility notes](docs/COMPATIBILITY.md) and [testing record](docs/VERIFICATION.md) for version-specific details.
+[What changed in 0.4.0](docs/SOURCE-BUILDS.md) · [Changelog](CHANGELOG.md) · [Compatibility](docs/COMPATIBILITY.md) · [Testing status](docs/VERIFICATION.md)
 
 ## Help, contribute, or build
 

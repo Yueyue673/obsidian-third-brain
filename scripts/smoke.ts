@@ -15,12 +15,15 @@ for (const source of before) original.set(source.path, { hash: source.hash, mtim
 const controller = new ThirdBrainController(sources, store, () => settings, () => undefined, async when => { settings.lastIndexedAt = when; });
 await controller.initialize(); const started = performance.now(); await controller.refresh();
 assert(controller.status().fragmentCount > 0);
+assert.deepEqual(controller.status().fragmentChanges, { added: controller.status().fragmentCount, changed: 0, removed: 0, unchanged: 0 });
 const initial = await store.load(); assert(initial);
 const results = await controller.find('留白', 'medium'); assert(results.length > 0, 'Chinese idea should retrieve actual quoted fragments.');
 for (const result of results) for (const evidence of result.fragment.evidence) await controller.verifyOpen(evidence);
 const misses = await controller.find('qzxv-unrelated-astronomy-quark', 'high'); assert.equal(misses.length, 0, 'No answer must stay no answer.');
 await controller.refresh(); const again = await store.load(); assert(again);
+assert.deepEqual(controller.status().fragmentChanges, { added: 0, changed: 0, removed: 0, unchanged: controller.status().fragmentCount });
+assert.deepEqual(again, initial);
 assert.deepEqual(Object.keys(again.fragments).sort(), Object.keys(initial.fragments).sort(), 'Unchanged notes must not duplicate fragments.');
 for (const [relative, old] of original) { assert.equal(hash(await fs.readFile(path.join(root, relative))), old.hash); assert.equal((await fs.stat(path.join(root, relative))).mtimeMs, old.mtime); }
-console.log(JSON.stringify({ originalNotes: original.size, fragments: controller.status().fragmentCount, chineseIdeaResults: results.length, unrelatedIdeaResults: misses.length, originalsHashAndMtimeUnchanged: true, unchangedRerunStableIds: true, durationMs: Math.round(performance.now() - started), mode: 'local-excerpts', caveat: 'Local lexical/facet baseline; no real AI provider used in this smoke.' }, null, 2));
+console.log(JSON.stringify({ originalNotes: original.size, fragments: controller.status().fragmentCount, chineseIdeaResults: results.length, unrelatedIdeaResults: misses.length, originalsHashAndMtimeUnchanged: true, unchangedRerunStableIds: true, fragmentChanges: controller.status().fragmentChanges, durationMs: Math.round(performance.now() - started), mode: 'local-excerpts', caveat: 'Local lexical/facet baseline; no real AI provider used in this smoke.' }, null, 2));
 controller.dispose();

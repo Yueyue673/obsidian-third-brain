@@ -2,11 +2,11 @@
 
 [English README](../README.md) · [中文上手](#中文上手)
 
-Third Brain 0.3.7 requires desktop Obsidian 1.11.5+. It is a demo, not yet listed in Community plugins. Start in a test vault and keep a backup before using important notes. Installation does not require Node.js. The steps below describe the **0.3.7 download**; [unreleased source-build differences](SOURCE-BUILDS.md) are documented separately.
+Third Brain 0.4.0 requires desktop Obsidian 1.11.5+. It is a demo, not yet listed in Community plugins. Start in a test vault and keep a backup before using important notes. Installation does not require Node.js. The steps below describe the **0.4.0 download**; see [examples and limits](SOURCE-BUILDS.md) for what changed.
 
 ## Install the preview
 
-1. Download [third-brain-0.3.7.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/third-brain-0.3.7.zip) and [SHA256SUMS](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/SHA256SUMS). [Check the download](#check-the-download), then extract the ZIP. The Source code archives are for developers.
+1. Download [third-brain-0.4.0.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/third-brain-0.4.0.zip) and [SHA256SUMS](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/SHA256SUMS). [Check the download](#check-the-download), then extract the ZIP. The Source code archives are for developers.
 2. Put the four extracted files directly in this folder inside your vault:
 
    ```text
@@ -19,7 +19,7 @@ Third Brain 0.3.7 requires desktop Obsidian 1.11.5+. It is a demo, not yet liste
 
 3. Restart Obsidian. In **Settings → Community plugins**, allow community plugins if prompted and enable **Third Brain**. Click the brain icon in the ribbon to open it.
 
-If it is not listed, check that `manifest.json` is in the exact folder above, without another nested directory. You can also install the four loose files from the [release](https://github.com/Yueyue673/obsidian-third-brain/releases/tag/0.3.7). [Troubleshooting](TROUBLESHOOTING.md).
+If it is not listed, check that `manifest.json` is in the exact folder above, without another nested directory. You can also install the four loose files from the [release](https://github.com/Yueyue673/obsidian-third-brain/releases/tag/0.4.0). [Troubleshooting](TROUBLESHOOTING.md).
 
 ### Check the download
 
@@ -28,19 +28,19 @@ Run the command for your system in the download folder. Compare the result with 
 Windows — PowerShell:
 
 ```powershell
-Get-FileHash .\third-brain-0.3.7.zip -Algorithm SHA256
+Get-FileHash .\third-brain-0.4.0.zip -Algorithm SHA256
 ```
 
 macOS:
 
 ```sh
-shasum -a 256 third-brain-0.3.7.zip
+shasum -a 256 third-brain-0.4.0.zip
 ```
 
 Linux:
 
 ```sh
-sha256sum third-brain-0.3.7.zip
+sha256sum third-brain-0.4.0.zip
 ```
 
 ## First connection
@@ -53,7 +53,7 @@ Local mode matches words and existing attributes; it does not infer meaning. An 
 
 Open a Markdown note. **Use current note** fills the idea box with the selected text, or the current draft if nothing is selected; it does not start a search. Review the text, then click **Find connections**. For long notes, select a shorter passage first. The plugin does not monitor typing or insert text into your note.
 
-While the idea box is focused, **Enter** adds a new line; **Ctrl + Enter** (**Command + Enter** on Mac) runs **Find connections**. The 0.3.7 download supports the shortcut but does not show a hint below the box.
+While the idea box is focused, **Enter** adds a new line; **Ctrl + Enter** (**Command + Enter** on Mac) runs **Find connections**.
 
 ## Explore the results
 
@@ -95,7 +95,9 @@ privacy: local
 
 ## Updates and generated files
 
-Refresh is manual by default. Daily and weekly schedules run only while Obsidian is open; reopening it catches up an overdue refresh once. Use **Cancel** to stop a running task.
+Refresh is manual by default. Daily and weekly schedules run only while Obsidian is open; reopening it catches up an overdue refresh once. Use **Cancel** to stop a running task. Cancelling a refresh pauses scheduled updates for this session until a manual refresh succeeds or the plugin reloads. Cancelling a search does not pause them.
+
+**Upgrading from 0.3.7?** Back up the test vault, close Obsidian and replace only the four plugin files. Keep your settings and generated folder. After reopening, run **Refresh notes** in local mode to rebuild excerpts under the new rules. Some excerpt IDs may change. Refresh once more without editing: the panel should say **No fragment changes**. The counts compare indexed fragments, not original files or model calls.
 
 Generated Markdown, the index and history are stored under `Third Brain/Fragments` by default. Original notes, user-written files and manually edited generated files are protected from overwriting. Disabling the plugin stops processing; it does not erase generated history. These files are not encrypted and may enter vault sync or backups.
 
@@ -122,11 +124,11 @@ This demo's native Obsidian click flow, real provider compatibility and broader 
 
 ## 中文上手
 
-需要桌面版 Obsidian 1.11.5 或更新版本。目前是 0.3.7 Demo，尚未上架社区插件目录。建议先用测试库；用于重要笔记前请备份。安装发布包不需要 Node.js。以下按 **0.3.7 下载版**说明；[未发布源码的差异](SOURCE-BUILDS.md#中文)另列，不影响第一次试用。
+需要桌面版 Obsidian 1.11.5 或更新版本。目前是 0.4.0 Demo，尚未上架社区插件目录。建议先用测试库；用于重要笔记前请备份。安装发布包不需要 Node.js。以下按 **0.4.0 下载版**说明；另见[变化与示例](SOURCE-BUILDS.md#中文)。
 
 ### 安装
 
-1. 下载 [third-brain-0.3.7.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/third-brain-0.3.7.zip) 和 [SHA256SUMS](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.3.7/SHA256SUMS)。核对校验值后解压，别选 Source code 源码包。
+1. 下载 [third-brain-0.4.0.zip](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/third-brain-0.4.0.zip) 和 [SHA256SUMS](https://github.com/Yueyue673/obsidian-third-brain/releases/download/0.4.0/SHA256SUMS)。核对校验值后解压，别选 Source code 源码包。
 2. 在库内创建 `.obsidian/plugins/third-brain/`，直接放入 `main.js`、`manifest.json`、`styles.css`、`LICENSE` 四个文件，不要多套一层文件夹。
 3. 重启 Obsidian，在「设置 → 第三方插件」中按提示允许第三方插件，再启用 **Third Brain**。点左侧脑形图标打开面板。
 
@@ -135,7 +137,7 @@ This demo's native Obsidian click flow, real provider compatibility and broader 
 Windows 用户可在下载目录打开 PowerShell，运行：
 
 ```powershell
-Get-FileHash .\third-brain-0.3.7.zip -Algorithm SHA256
+Get-FileHash .\third-brain-0.4.0.zip -Algorithm SHA256
 ```
 
 把结果与 `SHA256SUMS` 中 ZIP 对应的校验值比较，不一致就不要安装。macOS 和 Linux 命令见[下载校验](#check-the-download)。
@@ -150,7 +152,7 @@ Get-FileHash .\third-brain-0.3.7.zip -Algorithm SHA256
 
 打开一篇 Markdown 笔记，点「使用当前笔记」，会把选中的文字填入想法输入框；没有选区时使用当前草稿，不会立即搜索。检查内容后，再点「寻找关联」。长笔记可以先选一段。插件不会持续监控输入，也不会自动写入原笔记。
 
-焦点在想法输入框内时，**Enter** 换行；**Ctrl + Enter**（Mac 上为 **Command + Enter**）寻找关联。0.3.7 下载包已经支持快捷键，但不在框下显示提示。
+焦点在想法输入框内时，**Enter** 换行；**Ctrl + Enter**（Mac 上为 **Command + Enter**）寻找关联。
 
 ### 继续查找
 
@@ -179,7 +181,9 @@ privacy: local
 
 ### 更新与文件
 
-默认手动更新。每日、每周更新只在 Obsidian 打开时运行，重新打开后会补一次到期任务。运行中可点「取消」。
+默认手动更新。每日、每周更新只在 Obsidian 打开时运行，重新打开后会补一次到期任务。运行中可点「取消」。取消更新后，本次运行期间的定时更新会暂停，直到手动更新成功或重新加载插件。取消搜索不影响定时更新。
+
+**从 0.3.7 升级？** 备份测试库，退出 Obsidian，只替换插件的四个文件。保留设置和生成目录。重开后，在本地摘录模式点「更新笔记」，按新规则重建摘录，部分片段的标识可能改变。不改笔记再更新一次，面板应显示「片段无变化」。统计的是索引里的片段，不是原笔记数或模型调用次数。
 
 生成片段、索引和历史默认保存在 `Third Brain/Fragments`。插件不覆盖原笔记、手写文件或人工改过的生成文件。停用插件会停止处理，但不会清空生成历史；这些文件没有加密，也可能进入同步和备份。
 

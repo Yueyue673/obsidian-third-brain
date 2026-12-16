@@ -1,5 +1,5 @@
 import type { Evidence, Facets, Fragment, SourceSnapshot } from './types';
-import { CoreError, boundedString, canonicalText, digest, restrictive, unionFacets } from './util';
+import { CoreError, FACET_KEYS, boundedString, canonicalText, digest, restrictive, unionFacets } from './util';
 import type { MappedText } from './privacy';
 import { hasCredentials } from './privacy';
 import { LOCAL_EXCERPT_CONTEXT_LIMIT } from './sources';
@@ -73,6 +73,24 @@ export function validFragmentId(fragment: Fragment): boolean {
   return fragment.id === fragmentId(fragment) || (fragment.mode === 'local' && fragment.kind === 'excerpt' && fragment.id === `f_${digest(identityBody(fragment,true))}`);
 }
 export function evidenceKey(evidence: Evidence): string { return JSON.stringify([evidence.sourceId,evidence.relativePath,evidence.sourceHash,evidence.quote,evidence.start,evidence.end]); }
+// A body ID is not a revision. Compare exact stored fields (including every
+// donor and its source version), ignoring only the processing timestamp.
+// Array order is visible; object property order is not.
+function sameStrings(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((value,i) => value === b[i]);
+}
+export function sameFragmentRevision(a: Fragment, b: Fragment): boolean {
+  return a.id === b.id && a.mode === b.mode && a.privacy === b.privacy &&
+    a.title === b.title && a.summary === b.summary && a.kind === b.kind && a.localContext === b.localContext &&
+    sameStrings(a.conditions,b.conditions) && sameStrings(a.caveats,b.caveats) &&
+    FACET_KEYS.every(key => sameStrings(a.facets[key],b.facets[key])) &&
+    a.evidence.length === b.evidence.length && a.evidence.every((item,i) => {
+      const other = b.evidence[i];
+      return item.sourceId === other.sourceId && item.relativePath === other.relativePath &&
+        item.sourceHash === other.sourceHash && item.quote === other.quote && item.start === other.start && item.end === other.end;
+    });
+}
+
 export function mergeFragments(input: Fragment[]): Fragment[] {
   const merged = new Map<string, Fragment>();
   for (const fragment of input) {

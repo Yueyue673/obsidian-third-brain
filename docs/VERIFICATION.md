@@ -1,6 +1,10 @@
 # Verification status
 
-## Unreleased main — context-preserving local excerpts
+## 0.4.0 preview — refresh feedback and context-preserving excerpts
+
+The focused regression on synthetic notes reproduces a rebuilt but unchanged excerpt acquiring a new timestamp before the fix. It checks that an independent excerpt retains its date when a shared excerpt loses a source. The panel tests exercise English and Chinese feedback, including failure, with real file and storage adapters and host/DOM test doubles. The [two-note example](SOURCE-BUILDS.md) was also exercised through the controller and storage layer: two verified sources, then one added, one updated and one unchanged after replacing the duplicate passage, refusal of both old source actions, then an unchanged repeat with matching stored records. No live model or native host interaction is implied.
+
+The following development notes preserve evidence for earlier checkpoints, including references to then-unreleased builds. For CI, use the Actions run for the exact tag. Native click-through and live provider quality remain separate checks.
 
 ### Duplicate-donor acceptance has separate complete lifetimes
 
